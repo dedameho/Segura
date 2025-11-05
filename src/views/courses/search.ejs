@@ -1,0 +1,29 @@
+<div class="row mb-4">
+    <div class="col">
+        <form action="/courses/search" method="GET" class="d-flex">
+            <input type="text" name="query" class="form-control me-2" placeholder="Buscar cursos...">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <% courses.forEach(course => { %>
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <!-- Mostrar contenido escapado para prevenir XSS -->
+                    <h5 class="card-title"><%= course.title %></h5>
+                    <p class="card-text"><%= course.description %></p>
+                    <a href="/courses/<%= course.id %>" class="btn btn-primary">Ver Detalles</a>
+                </div>
+            </div>
+        </div>
+    <% }); %>
+</div>
+
+<% if (courses.length === 0) { %>
+    <div class="alert alert-info">
+        No se encontraron cursos para: <%= query %>
+    </div>
+<% } %>
